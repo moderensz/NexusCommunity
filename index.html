@@ -1,96 +1,64 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NEXUS COMMUNITY — Mabar, Voice & Ngobrol</title>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-<style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Plus Jakarta Sans',sans-serif}
-body{background:#030806;color:#fff;overflow-x:hidden}
-a{color:inherit;text-decoration:none}
-#intro{position:fixed;inset:0;background:#030806;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:.6s}
-#intro.hide{opacity:0;pointer-events:none}
-.logo{width:90px;height:90px;border-radius:28px;background:linear-gradient(135deg,#00FFC8,#00B894,#00D09A);display:flex;align-items:center;justify-content:center;font-size:48px;box-shadow:0 0 60px #00FFC8;animation:pulse 1.2s infinite}
-@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
-.bar{width:220px;height:6px;background:#123;border-radius:99px;overflow:hidden}
-.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#00FFC8,#7CFFD4);border-radius:99px;animation:load 1.6s forwards}
-@keyframes load{to{width:100%}}
-nav{position:sticky;top:0;z-index:99;display:flex;justify-content:space-between;align-items:center;padding:16px 5%;background:rgba(3,8,6,.85);backdrop-filter:blur(12px);border-bottom:1px solid #123}
-.brand{display:flex;gap:10px;align-items:center;font-weight:900}
-.brand span{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#00FFC8,#00B894);display:flex;align-items:center;justify-content:center}
-nav .links{display:flex;gap:22px;font-size:14px;color:#cbd5e1}
-.btn{background:linear-gradient(135deg,#00FFC8,#00B894);color:#03251c!important;padding:11px 18px;border-radius:99px;font-weight:800}
-.btn2{border:1px solid #00FFC8;padding:11px 18px;border-radius:99px;font-weight:700}
-.hero{padding:70px 5% 40px;text-align:center}
-.badge{display:inline-block;padding:8px 14px;border:1px solid #00FFC8;border-radius:99px;font-size:13px;color:#7CFFD4;background:#052e22}
-h1{font-size:clamp(36px,6vw,68px);line-height:1.02;margin:20px 0;font-weight:900}
-.grad{background:linear-gradient(90deg,#00FFC8,#00B894,#7CFFD4);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.hero p{max-width:680px;margin:0 auto 26px;color:#a7b8ad;line-height:1.7}
-.stats{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:34px}
-.stat{background:#07130e;border:1px solid #123;padding:16px 22px;border-radius:16px}
-.stat b{font-size:22px;color:#00FFC8}
-section{padding:56px 5%;max-width:1100px;margin:auto}
-h2{font-size:32px;margin-bottom:8px}
-.sub{color:#a7b8ad;margin-bottom:28px;line-height:1.6}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-.card{background:#07130e;border:1px solid #123;padding:22px;border-radius:20px;transition:.3s}
-.card:hover{transform:translateY(-4px);border-color:#00FFC8;box-shadow:0 0 30px rgba(0,255,200,.15)}
-.card span{font-size:32px}
+nline-block;animation:bounce 2s infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 .card h3{margin:12px 0 8px}
 .card p{color:#a7b8ad;font-size:14px;line-height:1.6}
 .roles{background:#06110c;border:1px solid #123;border-radius:24px;padding:24px}
-.role{display:flex;gap:14px;align-items:center;padding:13px 12px;border-bottom:1px solid #123}
-.role:last-child{border:0}
-.dot{width:12px;height:12px;border-radius:99px;flex-shrink:0}
+.role{display:flex;gap:14px;align-items:center;padding:13px 12px;border-bottom:1px solid #123;transition:.3s}
+.role:hover{background:#0a1f16;transform:translateX(6px)}
+.dot{width:12px;height:12px;border-radius:99px;flex-shrink:0;box-shadow:0 0 12px currentColor}
 .role b{font-size:15px}
 .role small{display:block;color:#a7b8ad;font-size:13px}
 .sep{padding:10px 12px;font-size:12px;letter-spacing:2px;color:#00FFC8;font-weight:800}
-.rule{display:flex;gap:14px;background:#07130e;border:1px solid #123;padding:18px;border-radius:18px;margin-bottom:12px}
+.rule{display:flex;gap:14px;background:#07130e;border:1px solid #123;padding:18px;border-radius:18px;margin-bottom:12px;transition:.3s}
+.rule:hover{border-color:#00FFC8;transform:translateX(6px)}
 .rule b{width:36px;height:36px;flex-shrink:0;background:linear-gradient(135deg,#00FFC8,#00B894);color:#03251c;border-radius:12px;display:flex;align-items:center;justify-content:center}
 .rule p{color:#a7b8ad;font-size:14px;line-height:1.6;margin-top:4px}
-.cta{text-align:center;background:linear-gradient(135deg,#00FFC8,#00B894,#7CFFD4);color:#03251c;padding:44px 20px;border-radius:28px}
+.cta{text-align:center;background:linear-gradient(135deg,#00FFC8,#00B894,#7CFFD4,#00FFC8);background-size:300% 100%;animation:shimmer 4s linear infinite;color:#03251c;padding:44px 20px;border-radius:28px;transition:.3s}
+.cta:hover{transform:scale(1.01)}
 .cta h2{font-size:36px}
-.cta a{display:inline-block;margin-top:18px;background:#03251c;color:#fff!important;padding:14px 26px;border-radius:99px;font-weight:800}
-footer{padding:28px 5%;text-align:center;color:#7a8a80;font-size:13px;border-top:1px solid #123}
+.cta a{display:inline-block;margin-top:18px;background:#03251c;color:#fff!important;padding:14px 26px;border-radius:99px;font-weight:800;transition:.3s}
+.cta a:hover{transform:scale(1.08)}
+footer{padding:28px 5%;text-align:center;color:#7a8a80;font-size:13px;border-top:1px solid #123;position:relative;z-index:1}
 @media(max-width:640px){nav .links{display:none}}
 </style>
 </head>
 <body>
-<div id="intro"><div class="logo">⬢</div><h2>NEXUS COMMUNITY</h2><p style="color:#a7b8ad">Mabar • Voice • Ngobrol</p><div class="bar"><i></i></div></div>
+<div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div>
+<div id="intro"><div class="logo">⬢</div><h2>NEXUS COMMUNITY</h2><p>Mabar • Voice • Ngobrol</p><div class="bar"><i></i></div><small style="color:#7a8a80">Memasuki Nexus...</small></div>
 <nav><div class="brand"><span>⬢</span> NEXUS COMMUNITY</div><div class="links"><a href="#home">Beranda</a><a href="#roles">Struktur Roles</a><a href="#rules">Peraturan</a><a href="#mabar">Mabar</a></div><a class="btn" href="https://discord.gg/BADT3T9zk" target="_blank">Join Discord →</a></nav>
 <header class="hero" id="home">
 <div class="badge">✦ Server Gaming & Nongkrong Paling Seru!</div>
 <h1>Tempat Seru-Seruan,<br><span class="grad">Mabar & Ngobrol Bareng!</span></h1>
 <p>Selamat datang di Nexus Community. Wadah buat lo yang cari temen mabar game, nongkrong santai di voice channel, dan nambah relasi positif sesama gamer.</p>
-<div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a class="btn" href="#roles">Lihat Roles Server</a><a class="btn2" href="#rules">Eksplor Komunitas</a></div>
+<div class="hero-btns" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a class="btn" href="#roles">Lihat Roles Server</a><a class="btn2" href="#rules">Eksplor Komunitas</a></div>
 <div class="stats"><div class="stat"><b>50+</b><br><small>Member Aktif</small></div><div class="stat"><b>24/7</b><br><small>Voice Tiap Malam</small></div><div class="stat"><b>10+</b><br><small>Game Bareng</small></div></div>
 </header>
-<section><h2>Kenapa Nexus Community?</h2><p class="sub">Bukan server kaku. Ini tempat lo pulang setelah capek sekolah / kerja, buat ketawa bareng.</p>
+<div class="marquee"><div>🎮 MABAR SETIAP HARI &nbsp;•&nbsp; 💬 NGOBROL & CHILL &nbsp;•&nbsp; 🎙️ VOICE 24/7 &nbsp;•&nbsp; 🛡️ ANTI TOXIC &nbsp;•&nbsp; ✨ NEXUS COMMUNITY &nbsp;•&nbsp; 🎮 MABAR SETIAP HARI &nbsp;•&nbsp; 💬 NGOBROL & CHILL &nbsp;•&nbsp; 🎙️ VOICE 24/7 &nbsp;•&nbsp; 🛡️ ANTI TOXIC &nbsp;•&nbsp; ✨ NEXUS COMMUNITY &nbsp;•&nbsp;</div></div>
+<section class="reveal"><h2>Kenapa Nexus Community?</h2><p class="sub">Bukan server kaku. Ini tempat lo pulang setelah capek sekolah / kerja, buat ketawa bareng.</p>
 <div class="grid">
 <div class="card"><span>🎮</span><h3>Mabar Setiap Hari</h3><p>Cari party gak pake drama. Tinggal join voice, langsung gas mabar.</p></div>
 <div class="card"><span>💬</span><h3>Ngobrol & Chill</h3><p>Voice channel 24/7 buat nongkrong, curhat, atau sekedar dengerin musik bareng.</p></div>
 <div class="card"><span>🛡️</span><h3>Komunitas Bersih</h3><p>Moderasi aktif, anti toxic, anti drama. Nyaman buat semua member.</p></div>
 </div></section>
-<section id="roles"><h2>Struktur Roles</h2><p class="sub">Dari CEO sampai Member. Staff di atas warnanya gelap, biar gampang dibedain.</p>
+<section id="roles" class="reveal"><h2>Struktur Roles</h2><p class="sub">Dari CEO sampai Member. Staff di atas warnanya gelap, biar gampang dibedain.</p>
 <div class="roles">
-<div class="role"><i class="dot" style="background:#000"></i><div><b>👑 | CEO</b><small>Pemilik server, keputusan tertinggi</small></div></div>
-<div class="role"><i class="dot" style="background:#4A0000"></i><div><b>🌐 | Director</b><small>Tangan kanan CEO, megang server kalo CEO off</small></div></div>
-<div class="role"><i class="dot" style="background:#3B2A00"></i><div><b>⚙️ | Manager</b><small>Operasional harian, event, partnership</small></div></div>
-<div class="role"><i class="dot" style="background:#0B2C4A"></i><div><b>🛡️ | Head Moderator</b><small>Ketua moderator, mutusin kasus berat</small></div></div>
-<div class="role"><i class="dot" style="background:#1A3A5A"></i><div><b>🔨 | Moderator</b><small>Jaga chat, tindak pelanggar</small></div></div>
-<div class="role"><i class="dot" style="background:#0A2E1A"></i><div><b>💻 | Support Team</b><small>Bantu member & sistem server</small></div></div>
-<div class="role"><i class="dot" style="background:#2A0A3B"></i><div><b>🎨 | Creative Team</b><small>Design, banner, konten visual</small></div></div>
+<div class="role"><i class="dot" style="background:#000;color:#000"></i><div><b>👑 | CEO</b><small>Pemilik server, keputusan tertinggi</small></div></div>
+<div class="role"><i class="dot" style="background:#4A0000;color:#4A0000"></i><div><b>🌐 | Director</b><small>Tangan kanan CEO, megang server kalo CEO off</small></div></div>
+<div class="role"><i class="dot" style="background:#3B2A00;color:#E67E22"></i><div><b>⚙️ | Manager</b><small>Operasional harian, event, partnership</small></div></div>
+<div class="role"><i class="dot" style="background:#0B2C4A;color:#2E86C1"></i><div><b>🛡️ | Head Moderator</b><small>Ketua moderator, mutusin kasus berat</small></div></div>
+<div class="role"><i class="dot" style="background:#1A3A5A;color:#3498DB"></i><div><b>🔨 | Moderator</b><small>Jaga chat, tindak pelanggar</small></div></div>
+<div class="role"><i class="dot" style="background:#0A2E1A;color:#27AE60"></i><div><b>💻 | Support Team</b><small>Bantu member & sistem server</small></div></div>
+<div class="role"><i class="dot" style="background:#2A0A3B;color:#8E44AD"></i><div><b>🎨 | Creative Team</b><small>Design, banner, konten visual</small></div></div>
 <div class="sep">— SPECIAL —</div>
-<div class="role"><i class="dot" style="background:#95A5A6"></i><div><b>🤖 | Bot Fleet</b><small>Khusus bot server</small></div></div>
-<div class="role"><i class="dot" style="background:#E91E63"></i><div><b>🎬 | Content Creator</b><small>Creator resmi Nexus</small></div></div>
-<div class="role"><i class="dot" style="background:#7F8C8D"></i><div><b>👤 | Friends</b><small>Circle dekat</small></div></div>
+<div class="role"><i class="dot" style="background:#95A5A6;color:#95A5A6"></i><div><b>🤖 | Bot Fleet</b><small>Khusus bot server</small></div></div>
+<div class="role"><i class="dot" style="background:#E91E63;color:#E91E63"></i><div><b>🎬 | Content Creator</b><small>Creator resmi Nexus</small></div></div>
+<div class="role"><i class="dot" style="background:#7F8C8D;color:#7F8C8D"></i><div><b>👤 | Friends</b><small>Circle dekat</small></div></div>
 <div class="sep">— MEMBER —</div>
-<div class="role"><i class="dot" style="background:#9B59B6"></i><div><b>⭐ | Contributor</b><small>Member berjasa, sering bantu</small></div></div>
-<div class="role"><i class="dot" style="background:#1ABC9C"></i><div><b>🦋 | Social Butterfly</b><small>Member paling aktif & rame</small></div></div>
-<div class="role"><i class="dot" style="background:#2ECC71"></i><div><b>✅ | Verified Member</b><small>Member resmi terverifikasi</small></div></div>
+<div class="role"><i class="dot" style="background:#9B59B6;color:#9B59B6"></i><div><b>⭐ | Contributor</b><small>Member berjasa, sering bantu</small></div></div>
+<div class="role"><i class="dot" style="background:#1ABC9C;color:#1ABC9C"></i><div><b>🦋 | Social Butterfly</b><small>Member paling aktif & rame</small></div></div>
+<div class="role"><i class="dot" style="background:#2ECC71;color:#2ECC71"></i><div><b>✅ | Verified Member</b><small>Member resmi terverifikasi</small></div></div>
 </div></section>
-<section id="rules"><h2>Peraturan Komunitas</h2><p class="sub">Agar komunitas tetap nyaman, bersih dari keributan, dan profesional.</p>
+<section id="rules" class="reveal"><h2>Peraturan Komunitas</h2><p class="sub">Agar komunitas tetap nyaman, bersih dari keributan, dan profesional.</p>
 <div class="rule"><b>1</b><div><h3>Saling Menghormati (Respect)</h3><p>Dilarang bullying, rasisme, menghina SARA, atau menyerang privasi. Jaga bahasa tetap santun.</p></div></div>
 <div class="rule"><b>2</b><div><h3>Anti-Spam & Promosi Ilegal</h3><p>Dilarang spam teks, emoji berlebihan, capslock penuh, atau promosi server lain / jualan tanpa izin Admin.</p></div></div>
 <div class="rule"><b>3</b><div><h3>Gunakan Kanal Sesuai Fungsinya</h3><p>Ngobrol umum di channel yang benar, bahas game di kanal yang disediakan, perintah bot hanya di #bot-command.</p></div></div>
@@ -99,11 +67,16 @@ footer{padding:28px 5%;text-align:center;color:#7a8a80;font-size:13px;border-top
 <div class="rule"><b>6</b><div><h3>Patuhi Keputusan Staf</h3><p>Keputusan Moderator dan Admin bersifat mutlak. Laporkan masalah ke staf, jangan drama publik.</p></div></div>
 <p style="color:#fbbf24;font-size:13px;margin-top:12px">⚠ Melanggar = Warning, Timeout, Kick, hingga Ban permanen. Edit: 14/9/2026</p>
 </section>
-<section id="mabar"><div class="cta"><h2>Siap Mabar Bareng?</h2><p>Join sekarang, kenalan sama member lain, langsung gas voice malam ini.</p><a href="https://discord.gg/BADT3T9zk" target="_blank">Join Discord — discord.gg/BADT3T9zk →</a></div></section>
+<section id="mabar" class="reveal"><div class="cta"><h2>Siap Mabar Bareng?</h2><p>Join sekarang, kenalan sama member lain, langsung gas voice malam ini.</p><a href="https://discord.gg/BADT3T9zk" target="_blank">Join Discord — discord.gg/BADT3T9zk →</a></div></section>
 <footer>NEXUS COMMUNITY © 2026 • Mabar • Voice • Ngobrol • <a href="https://discord.gg/BADT3T9zk" target="_blank">Discord</a></footer>
 <script>
-setTimeout(()=>{document.getElementById('intro').classList.add('hide')},1800);
+setTimeout(()=>{document.getElementById('intro').classList.add('hide')},2000);
 document.getElementById('intro').addEventListener('click',()=>{document.getElementById('intro').classList.add('hide')});
+// particles
+for(let i=0;i<22;i++){let s=document.createElement('div');s.className='particle';s.style.left=Math.random()*100+'vw';s.style.animationDuration=(6+Math.random()*8)+'s';s.style.animationDelay=(Math.random()*8)+'s';s.style.opacity=Math.random()*.8;document.body.appendChild(s);}
+// scroll reveal
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('show')})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 </script>
 </body>
 </html>
